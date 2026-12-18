@@ -1,6 +1,7 @@
 services:
   proxy:
     image: nginx:alpine
+    restart: unless-stopped
     ports:
       - "127.0.0.1:8080:80"
     volumes:
@@ -14,6 +15,7 @@ services:
 
   site1:
     image: nginx:alpine
+    restart: unless-stopped
     volumes:
       - ./site1:/usr/share/nginx/html:ro
     networks:
@@ -21,6 +23,7 @@ services:
 
   site2:
     image: nginx:alpine
+    restart: unless-stopped
     volumes:
       - ./site2:/usr/share/nginx/html:ro
     networks:
